@@ -6,8 +6,18 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tufel Ali Qureshi — QA Automation Engineer (SDET) Portfolio</title>
+  <meta name="description" content="QA Automation Engineer (SDET) with 5+ years in financial systems (JP Morgan Chase, Citi Bank, U.S. Bank, Wellington Management). Playwright, Java BDD, REST Assured, AI-Assisted QA, AWS SAA & CI/CD.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tufelali.github.io/">
+  <meta property="og:title" content="Tufel Ali Qureshi — QA Automation Engineer (SDET) Portfolio">
+  <meta property="og:description" content="5+ years SDET portfolio: Playwright migration, AI skills & MCP tooling, REST Assured + Gatling, Docker/AWS ephemeral environments & AML data quality.">
+  <meta property="og:image" content="https://tufelali.github.io/assets/images/profile-photo.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tufel Ali Qureshi — QA Automation Engineer (SDET) Portfolio">
+  <meta name="twitter:description" content="5+ years SDET portfolio: Playwright, Java BDD, AI-Assisted QA, AWS SAA & CI/CD.">
+  <meta name="twitter:image" content="https://tufelali.github.io/assets/images/profile-photo.jpg">
 
-  <link rel="shortcut icon" href="./assets/images/logo.ico" type="image/x-icon">
+  <link rel="icon" href="./assets/images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./assets/css/style.css">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -54,7 +64,12 @@
             </div>
             <div class="contact-info">
               <p class="contact-title">Email</p>
-              <a href="mailto:tufelq6.998@gmail.com" class="contact-link">tufelq6.998@gmail.com</a>
+              <div class="contact-row-inline">
+                <a href="mailto:tufelq6.998@gmail.com" class="contact-link">tufelq6.998@gmail.com</a>
+                <button type="button" class="copy-inline-btn" data-copy-text="tufelq6.998@gmail.com" aria-label="Copy email address" title="Copy email">
+                  <ion-icon name="copy-outline"></ion-icon>
+                </button>
+              </div>
             </div>
           </li>
 
@@ -64,7 +79,12 @@
             </div>
             <div class="contact-info">
               <p class="contact-title">Phone</p>
-              <a href="tel:+917977784889" class="contact-link">+91 7977784889</a>
+              <div class="contact-row-inline">
+                <a href="tel:+917977784889" class="contact-link">+91 7977784889</a>
+                <button type="button" class="copy-inline-btn" data-copy-text="+917977784889" aria-label="Copy phone number" title="Copy phone">
+                  <ion-icon name="copy-outline"></ion-icon>
+                </button>
+              </div>
             </div>
           </li>
 
@@ -1011,10 +1031,17 @@
 
             <textarea name="message" class="form-input" placeholder="Your Message" required data-form-input></textarea>
 
-            <button class="form-btn" type="submit" disabled data-form-btn>
-              <ion-icon name="paper-plane"></ion-icon>
-              <span>Send Message</span>
-            </button>
+            <div class="contact-actions-row">
+              <button class="form-btn" type="submit" disabled data-form-btn>
+                <ion-icon name="paper-plane"></ion-icon>
+                <span>Send Message</span>
+              </button>
+
+              <button type="button" class="resume-download-btn contact-copy-btn" data-copy-text="tufelq6.998@gmail.com" data-copy-label="Copy Email (tufelq6.998@gmail.com)">
+                <ion-icon name="copy-outline"></ion-icon>
+                <span>Copy Email (tufelq6.998@gmail.com)</span>
+              </button>
+            </div>
 
             <p class="timeline-text" data-form-status hidden style="margin-top: 12px;"></p>
 

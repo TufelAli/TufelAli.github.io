@@ -437,6 +437,45 @@ main {
 
 .contact-info address { font-style: normal; }
 
+.contact-row-inline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.contact-row-inline .contact-link {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.copy-inline-btn {
+  flex-shrink: 0;
+  color: var(--light-gray-70);
+  font-size: 14px;
+  padding: 4px;
+  border-radius: 6px;
+  transition: var(--transition-1);
+}
+
+.copy-inline-btn:hover,
+.copy-inline-btn.copied {
+  color: var(--orange-yellow-crayola);
+  background: var(--jet);
+}
+
+.contact-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.contact-copy-btn {
+  padding: 13px 18px;
+}
+
 .social-list {
   display: flex;
   justify-content: flex-start;

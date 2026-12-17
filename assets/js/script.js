@@ -94,12 +94,63 @@ for (let i = 0; i < filterBtn.length; i++) {
   });
 }
 
-// contact form validation & mailto fallback
+// contact form variables (declared before copy handler)
 const form = document.querySelector("[data-form]");
 const formInputs = document.querySelectorAll("[data-form-input]");
 const formBtn = document.querySelector("[data-form-btn]");
 const formStatus = document.querySelector("[data-form-status]");
 
+// 1-click copy email & phone buttons
+const copyButtons = document.querySelectorAll("[data-copy-text]");
+
+const copyTextWithFallback = async function (text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return;
+    } catch {
+      // fall back to execCommand when clipboard API permission is restricted
+    }
+  }
+  const textarea = document.createElement("textarea");
+  textarea.value = text;
+  textarea.setAttribute("readonly", "");
+  textarea.style.position = "absolute";
+  textarea.style.left = "-9999px";
+  document.body.appendChild(textarea);
+  textarea.select();
+  document.execCommand("copy");
+  document.body.removeChild(textarea);
+};
+
+for (let i = 0; i < copyButtons.length; i++) {
+  copyButtons[i].addEventListener("click", async function () {
+    const text = this.dataset.copyText || "";
+    if (!text) return;
+    try {
+      await copyTextWithFallback(text);
+      this.classList.add("copied");
+      const icon = this.querySelector("ion-icon");
+      const span = this.querySelector("span");
+      const originalLabel = this.dataset.copyLabel || (span ? span.textContent : "");
+      if (icon) icon.setAttribute("name", "checkmark-outline");
+      if (span) span.textContent = "Copied!";
+      if (formStatus && this.classList.contains("contact-copy-btn")) {
+        formStatus.textContent = `Copied ${text} to clipboard.`;
+        formStatus.hidden = false;
+      }
+      setTimeout(() => {
+        this.classList.remove("copied");
+        if (icon) icon.setAttribute("name", "copy-outline");
+        if (span && originalLabel) span.textContent = originalLabel;
+      }, 2000);
+    } catch {
+      // ignore clipboard errors
+    }
+  });
+}
+
+// contact form validation & mailto fallback
 for (let i = 0; i < formInputs.length; i++) {
   formInputs[i].addEventListener("input", function () {
     if (form && formBtn) {
@@ -124,28 +175,51 @@ if (form) {
     window.location.href = `mailto:tufelq6.998@gmail.com?subject=${subject}&body=${body}`;
 
     if (formStatus) {
-      formStatus.textContent = "Opening your email client to send the message to tufelq6.998@gmail.com.";
+      formStatus.textContent = "Opening your email client to send to tufelq6.998@gmail.com (or use Copy Email above).";
       formStatus.hidden = false;
     }
   });
 }
 
-// page navigation variables
+// page navigation with URL hash routing (#about, #resume, #portfolio, #certifications, #contact)
 const navigationLinks = document.querySelectorAll("[data-nav-link]");
 const pages = document.querySelectorAll("[data-page]");
+
+const activatePage = function (targetPage, updateHash) {
+  let matched = false;
+  for (let j = 0; j < pages.length; j++) {
+    if (targetPage === pages[j].dataset.page) {
+      pages[j].classList.add("active");
+      navigationLinks[j].classList.add("active");
+      matched = true;
+    } else {
+      pages[j].classList.remove("active");
+      navigationLinks[j].classList.remove("active");
+    }
+  }
+  if (matched) {
+    if (updateHash && window.location.hash !== `#${targetPage}`) {
+      history.pushState(null, "", `#${targetPage}`);
+    }
+    window.scrollTo(0, 0);
+  }
+};
 
 for (let i = 0; i < navigationLinks.length; i++) {
   navigationLinks[i].addEventListener("click", function () {
     const targetPage = this.textContent.trim().toLowerCase();
-    for (let j = 0; j < pages.length; j++) {
-      if (targetPage === pages[j].dataset.page) {
-        pages[j].classList.add("active");
-        navigationLinks[j].classList.add("active");
-        window.scrollTo(0, 0);
-      } else {
-        pages[j].classList.remove("active");
-        navigationLinks[j].classList.remove("active");
-      }
-    }
+    activatePage(targetPage, true);
   });
 }
+
+const syncFromHash = function () {
+  const hashPage = window.location.hash.replace(/^#/, "").trim().toLowerCase();
+  if (hashPage) {
+    activatePage(hashPage, false);
+  } else {
+    activatePage("about", false);
+  }
+};
+
+window.addEventListener("hashchange", syncFromHash);
+syncFromHash();

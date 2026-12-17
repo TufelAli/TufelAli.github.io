@@ -774,16 +774,13 @@ main {
 
 .article-title { margin-bottom: 30px; }
 
-.resume-header {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  margin-bottom: 30px;
-}
+.resume .article-title { margin-bottom: 20px; }
 
-.resume-header .article-title { margin-bottom: 0; }
+.resume-actions {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 25px;
+}
 
 .resume-download-btn {
   position: relative;

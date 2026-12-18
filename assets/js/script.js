@@ -470,7 +470,7 @@ test('@smoke @regression Login shows treasury dashboard', async ({ page }) => {
   const refreshBtn = document.querySelector("[data-gh-refresh]");
   if (!feedEl) return;
 
-  const CACHE_KEY = "tufelali_gh_pulse_v1";
+  const CACHE_KEY = "tufelali_gh_pulse_v2";
   const CACHE_TTL_MS = 5 * 60 * 1000;
 
   const formatRelTime = (iso) => {
@@ -481,57 +481,36 @@ test('@smoke @regression Login shows treasury dashboard', async ({ page }) => {
     return `${Math.floor(diffSec / 86400)}d ago`;
   };
 
-  const describeEvent = (ev) => {
-    const repo = (ev.repo && ev.repo.name) ? ev.repo.name : "TufelAli";
-    if (ev.type === "PushEvent") {
-      const commits = ev.payload && Array.isArray(ev.payload.commits) ? ev.payload.commits : [];
-      const msg = commits.length ? commits[commits.length - 1].message.split("\n")[0] : "Pushed updates";
-      return { badge: "Push", repo, summary: msg };
-    }
-    if (ev.type === "CreateEvent") {
-      const refType = (ev.payload && ev.payload.ref_type) || "repo";
-      return { badge: "Create", repo, summary: `Created ${refType}` };
-    }
-    if (ev.type === "PullRequestEvent") {
-      const action = (ev.payload && ev.payload.action) || "updated";
-      return { badge: "PR", repo, summary: `Pull request ${action}` };
-    }
-    if (ev.type === "ReleaseEvent") {
-      return { badge: "Release", repo, summary: "Published release" };
-    }
-    return { badge: ev.type.replace(/Event$/, ""), repo, summary: "Repository activity" };
-  };
-
   const renderPulse = (data, sourceLabel) => {
     if (countEl && typeof data.publicRepos === "number") {
       countEl.textContent = `${data.publicRepos} Public Repos`;
     }
-    if (Array.isArray(data.events) && data.events.length > 0) {
+    if (Array.isArray(data.repos) && data.repos.length > 0) {
       feedEl.replaceChildren();
-      data.events.slice(0, 4).forEach((ev) => {
-        const info = describeEvent(ev);
+      data.repos.slice(0, 4).forEach((repo) => {
         const li = document.createElement("li");
         li.className = "gh-feed-item";
 
         const link = document.createElement("a");
-        link.href = `https://github.com/${info.repo}`;
+        link.href = repo.html_url || `https://github.com/${repo.full_name}`;
         link.target = "_blank";
         link.rel = "noopener noreferrer";
 
         const badge = document.createElement("span");
         badge.className = "gh-event-type";
-        badge.textContent = info.badge;
+        badge.textContent = repo.language || "Repo";
 
         const text = document.createElement("span");
         text.className = "gh-event-text";
         const strong = document.createElement("strong");
-        strong.textContent = info.repo;
+        strong.textContent = repo.full_name;
         text.appendChild(strong);
-        text.appendChild(document.createTextNode(` — ${info.summary}`));
+        const summary = repo.description || "Pushed repository updates";
+        text.appendChild(document.createTextNode(` — ${summary}`));
 
         const time = document.createElement("span");
         time.className = "gh-event-time";
-        time.textContent = formatRelTime(ev.created_at);
+        time.textContent = formatRelTime(repo.pushed_at);
 
         link.append(badge, text, time);
         li.appendChild(link);
@@ -556,16 +535,17 @@ test('@smoke @regression Login shows treasury dashboard', async ({ page }) => {
 
     if (statusEl) statusEl.textContent = "Fetching live activity from api.github.com/users/TufelAli...";
     try {
-      const [userRes, eventsRes] = await Promise.all([
-        fetch("https://api.github.com/users/TufelAli"),
-        fetch("https://api.github.com/users/TufelAli/events/public?per_page=8")
+      const fetchOpts = { cache: forceRefresh ? "no-store" : "default" };
+      const [userRes, reposRes] = await Promise.all([
+        fetch("https://api.github.com/users/TufelAli", fetchOpts),
+        fetch("https://api.github.com/users/TufelAli/repos?sort=pushed&direction=desc&per_page=6", fetchOpts)
       ]);
-      if (!userRes.ok || !eventsRes.ok) throw new Error("GitHub API limit");
+      if (!userRes.ok || !reposRes.ok) throw new Error("GitHub API limit");
       const userJson = await userRes.json();
-      const eventsJson = await eventsRes.json();
+      const reposJson = await reposRes.json();
       const payload = {
         publicRepos: userJson.public_repos,
-        events: Array.isArray(eventsJson) ? eventsJson : [],
+        repos: Array.isArray(reposJson) ? reposJson : [],
         savedAt: Date.now()
       };
       try { sessionStorage.setItem(CACHE_KEY, JSON.stringify(payload)); } catch { /* ignore */ }

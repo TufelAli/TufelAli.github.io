@@ -630,6 +630,21 @@ const PROJECT_DETAILS = {
     metrics: ["JSON Schema Contracts", "WireMock Stubs", "Pytest Runner"],
     tags: ["Python", "Pytest", "WireMock", "JSON Schema"]
   },
+  "fintech-owasp-api-security-suite": {
+    summary: "Automated OWASP API Security Top 10 verification suite testing a SQLite banking REST API for BOLA/IDOR cross-account blocks, JWT alg=none/expiry hardening, mass assignment, 429 rate limiting, SQLi checks, and idempotency replay.",
+    metrics: ["7/7 Security Checks Passed", "API1/API2/API3/API4/API8", "Mutation Self-Test"],
+    tags: ["Python", "OWASP Top 10", "BOLA/IDOR", "HMAC JWT", "Idempotency"]
+  },
+  "karate-payments-bdd-suite": {
+    summary: "Self-contained Karate DSL 1.5 and Maven BDD API test framework verifying multi-currency payment authorizations, idempotent replay safety, FX quote schemas, and webhook signature contracts against an embedded Karate Mock Server.",
+    metrics: ["8/8 Scenarios Passed", "Embedded Karate Mock", "Maven BUILD SUCCESS"],
+    tags: ["Karate DSL", "Java 17", "JUnit 5", "Maven", "BDD API"]
+  },
+  "aws-event-driven-qa-harness": {
+    summary: "Event-driven S3 -> Lambda -> SQS (+ DLQ) -> DynamoDB idempotency settlement verification harness backed by an AWS CloudFormation stack and LocalStack Docker Compose setup.",
+    metrics: ["5/5 Pipeline Tests Passed", "S3/Lambda/SQS-DLQ/DynamoDB", "CloudFormation + LocalStack"],
+    tags: ["Python", "AWS CloudFormation", "S3", "Lambda", "SQS DLQ"]
+  },
   "wedding-invitation-demo": {
     summary: "Privacy-sanitized Next.js 16 + React 19 interactive digital invitation experience with perspective toggle, canvas scratch reveal, and static export support.",
     metrics: ["Next.js 16 + React 19", "Interactive Canvas Reveal", "Static Build"],
@@ -747,7 +762,7 @@ const PROJECT_DETAILS = {
   const commands = [
     { kind: "Tab", title: "Go to About", sub: "Profile, impact metrics & SDET Lab", run: () => activatePage("about", true) },
     { kind: "Tab", title: "Go to Resume", sub: "Work experience, education & core skills", run: () => activatePage("resume", true) },
-    { kind: "Tab", title: "Go to Portfolio", sub: "Browse & search all 15 public repos", run: () => activatePage("portfolio", true) },
+    { kind: "Tab", title: "Go to Portfolio", sub: "Browse & search all 18 public repos", run: () => activatePage("portfolio", true) },
     { kind: "Tab", title: "Go to Certifications", sub: "AWS SAA, AWS Cloud Practitioner, ISTQB, Scrum", run: () => activatePage("certifications", true) },
     { kind: "Tab", title: "Go to Contact", sub: "Panvel map, form & instant copy buttons", run: () => activatePage("contact", true) },
     {

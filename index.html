@@ -141,6 +141,12 @@
           <span>Download Resume (PDF)</span>
         </a>
 
+        <button type="button" class="cmdk-trigger-btn" data-cmdk-open aria-label="Open quick command palette">
+          <ion-icon name="terminal-outline"></ion-icon>
+          <span>Quick Search</span>
+          <kbd class="cmdk-kbd">Ctrl K</kbd>
+        </button>
+
       </div>
 
     </aside>
@@ -197,6 +203,32 @@
             guardrails into daily testing—from Selenium-to-Playwright migrations (40% runtime reduction) to AI-assisted
             regression summaries and root-cause triage. AWS Certified Solutions Architect – Associate &amp; ISTQB CTFL.
           </p>
+        </section>
+
+        <!-- engineering impact strip -->
+        <section class="kpi-strip" aria-label="Engineering Impact Metrics">
+          <ul class="kpi-grid">
+            <li class="kpi-card">
+              <div class="kpi-value" data-count-target="5" data-count-suffix="+">5+</div>
+              <div class="kpi-label">Years Financial SDET</div>
+              <div class="kpi-sub">JPMC · Citi · U.S. Bank · Wellington</div>
+            </li>
+            <li class="kpi-card">
+              <div class="kpi-value" data-count-target="40" data-count-suffix="%">40%</div>
+              <div class="kpi-label">Playwright Runtime Cut</div>
+              <div class="kpi-sub">SmartSpecs Selenium migration</div>
+            </li>
+            <li class="kpi-card">
+              <div class="kpi-value" data-count-target="60" data-count-suffix="%">60%</div>
+              <div class="kpi-label">Faster Regression Cycle</div>
+              <div class="kpi-sub">5 days reduced to 2 days via CI</div>
+            </li>
+            <li class="kpi-card">
+              <div class="kpi-value" data-count-target="15" data-count-suffix="">15</div>
+              <div class="kpi-label">Open-Source Repos</div>
+              <div class="kpi-sub">AI Skills, MCP, DevOps &amp; QA</div>
+            </li>
+          </ul>
         </section>
 
         <!-- service -->
@@ -261,6 +293,119 @@
 
           </ul>
 
+        </section>
+
+        <!-- interactive SDET & AI guardrail lab -->
+        <section class="sdet-lab" id="sdet-lab" aria-label="Interactive SDET and AI Guardrail Lab">
+
+          <div class="lab-header">
+            <div>
+              <h3 class="h3 lab-title">Interactive SDET &amp; AI Guardrail Lab</h3>
+              <p class="lab-subtitle">Run live QA engineering demos from my open-source migration and AI-skill toolkits.</p>
+            </div>
+            <div class="lab-tabs" role="tablist">
+              <button type="button" class="lab-tab-btn active" role="tab" aria-selected="true" data-lab-tab="simulator">
+                <ion-icon name="flash-outline"></ion-icon>
+                <span>Playwright vs Sleep Sim</span>
+              </button>
+              <button type="button" class="lab-tab-btn" role="tab" aria-selected="false" data-lab-tab="linter">
+                <ion-icon name="shield-checkmark-outline"></ion-icon>
+                <span>AI Code Guardrail Linter</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="lab-panel" data-lab-panel="simulator">
+            <div class="lab-controls-row">
+              <label class="lab-slider-wrap" for="sim-latency-range">
+                <span>Simulated API / DOM Jitter: <strong data-sim-latency-val>650 ms</strong></span>
+                <input id="sim-latency-range" type="range" min="150" max="1200" step="50" value="650" data-sim-latency>
+              </label>
+              <button type="button" class="lab-action-btn" data-sim-run>
+                <ion-icon name="play-outline"></ion-icon>
+                <span>Run 5 Trials</span>
+              </button>
+            </div>
+
+            <div class="sim-compare-grid">
+              <div class="sim-card sim-card-legacy">
+                <div class="sim-card-top">
+                  <span class="sim-badge sim-badge-warn">Legacy Selenium (Thread.sleep 500ms)</span>
+                  <span class="sim-metric" data-sim-legacy-rate>Ready</span>
+                </div>
+                <p class="sim-time">Total Elapsed: <strong data-sim-legacy-time>—</strong></p>
+                <div class="sim-bars" data-sim-legacy-bars></div>
+              </div>
+
+              <div class="sim-card sim-card-pw">
+                <div class="sim-card-top">
+                  <span class="sim-badge sim-badge-ok">Playwright Auto-Wait (expect.toBeVisible)</span>
+                  <span class="sim-metric" data-sim-pw-rate>Ready</span>
+                </div>
+                <p class="sim-time">Total Elapsed: <strong data-sim-pw-time>—</strong></p>
+                <div class="sim-bars" data-sim-pw-bars></div>
+              </div>
+            </div>
+
+            <p class="lab-summary-text" data-sim-summary>
+              Adjust API jitter above 500ms to observe static-wait flakiness vs. web-first auto-wait assertions.
+            </p>
+          </div>
+
+          <div class="lab-panel" data-lab-panel="linter" hidden>
+            <div class="lab-controls-row">
+              <div class="lab-preset-group">
+                <button type="button" class="lab-preset-btn active" data-lint-preset="naive">Load Naive AI Output</button>
+                <button type="button" class="lab-preset-btn" data-lint-preset="guided">Load Skill-Guided Output</button>
+              </div>
+              <button type="button" class="lab-action-btn" data-lint-run>
+                <ion-icon name="checkmark-done-outline"></ion-icon>
+                <span>Audit Code</span>
+              </button>
+            </div>
+
+            <div class="linter-grid">
+              <div class="linter-editor-wrap">
+                <label class="linter-label" for="lint-code-input">Generated Playwright TypeScript Spec (editable)</label>
+                <textarea id="lint-code-input" class="lab-code-input" data-lint-input rows="9" spellcheck="false"></textarea>
+              </div>
+              <div class="linter-results-wrap" data-lint-results aria-live="polite"></div>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- live GitHub activity pulse -->
+        <section class="github-pulse" aria-label="Live GitHub Activity">
+          <div class="gh-header">
+            <div class="gh-title-group">
+              <span class="gh-live-dot" aria-hidden="true"></span>
+              <h3 class="h3 gh-title">Live GitHub Pulse</h3>
+              <span class="gh-badge" data-gh-repo-count>15 Public Repos</span>
+            </div>
+            <button type="button" class="gh-refresh-btn" data-gh-refresh aria-label="Refresh GitHub activity">
+              <ion-icon name="refresh-outline"></ion-icon>
+              <span>Refresh</span>
+            </button>
+          </div>
+          <ul class="gh-feed-list" data-gh-feed>
+            <li class="gh-feed-item">
+              <span class="gh-event-type">Portfolio</span>
+              <span class="gh-event-text">Live on <strong>TufelAli/TufelAli.github.io</strong> — Interactive SDET portfolio</span>
+              <span class="gh-event-time">GitHub Pages</span>
+            </li>
+            <li class="gh-feed-item">
+              <span class="gh-event-type">AI &amp; Skills</span>
+              <span class="gh-event-text"><strong>TufelAli/ai-qa-skills-toolkit</strong> — Reusable SKILL.md &amp; review guardrails</span>
+              <span class="gh-event-time">Public Repo</span>
+            </li>
+            <li class="gh-feed-item">
+              <span class="gh-event-type">DevOps</span>
+              <span class="gh-event-text"><strong>TufelAli/gitlab-jenkins-parallel-qa-pipeline</strong> — LPT sharded CI stages</span>
+              <span class="gh-event-time">Public Repo</span>
+            </li>
+          </ul>
+          <p class="gh-status-line" data-gh-status>Syncing public activity from GitHub API...</p>
         </section>
 
         <!-- testimonials (replica placeholders — replace with real LinkedIn recommendations) -->
@@ -618,6 +763,15 @@
         </header>
 
         <section class="projects">
+
+          <div class="project-search-bar">
+            <div class="project-search-input-wrap">
+              <ion-icon name="search-outline" aria-hidden="true"></ion-icon>
+              <input type="search" class="project-search-input" placeholder="Search 15 repos by stack, tool, or keyword (e.g. Playwright, MCP, AWS, Pytest)..."
+                aria-label="Search portfolio projects" data-project-search>
+            </div>
+            <span class="project-count-pill" data-project-count>Showing 15 of 15</span>
+          </div>
 
           <ul class="filter-list">
             <li class="filter-item">
@@ -1054,6 +1208,55 @@
     </div>
 
   </main>
+
+  <!-- project quick-view modal -->
+  <div class="modal-container project-modal-container" data-project-modal-container>
+    <div class="overlay" data-project-overlay></div>
+    <section class="testimonials-modal project-modal" role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
+      <button class="modal-close-btn" data-project-modal-close aria-label="Close project details">
+        <ion-icon name="close-outline"></ion-icon>
+      </button>
+      <div class="project-modal-body">
+        <span class="project-modal-category" data-project-modal-category>Category</span>
+        <h3 id="project-modal-title" class="h3 modal-title" data-project-modal-title>Project Title</h3>
+        <p class="project-modal-summary" data-project-modal-summary></p>
+        <div class="project-modal-metrics" data-project-modal-metrics></div>
+        <div class="project-modal-tags" data-project-modal-tags></div>
+        <div class="project-modal-actions">
+          <a href="https://github.com/TufelAli" target="_blank" rel="noopener noreferrer"
+            class="resume-download-btn" data-project-modal-link>
+            <ion-icon name="logo-github"></ion-icon>
+            <span>View Source on GitHub</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- command palette (Ctrl+K / Cmd+K) -->
+  <div class="cmdk-backdrop" data-cmdk-modal hidden>
+    <div class="cmdk-dialog" role="dialog" aria-modal="true" aria-label="Quick command palette">
+      <div class="cmdk-search-row">
+        <ion-icon name="search-outline" aria-hidden="true"></ion-icon>
+        <input type="text" class="cmdk-input" data-cmdk-input
+          placeholder="Jump to page, GitHub repo, SDET lab, or action..." autocomplete="off">
+        <button type="button" class="cmdk-esc-btn" data-cmdk-close>ESC</button>
+      </div>
+      <ul class="cmdk-results" data-cmdk-results role="listbox"></ul>
+      <div class="cmdk-footer">
+        <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+        <span><kbd>Enter</kbd> Select</span>
+        <span><kbd>Esc</kbd> Close</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- floating quick-search pill for mobile & scrolled views -->
+  <button type="button" class="cmdk-fab" data-cmdk-open aria-label="Quick search command palette">
+    <ion-icon name="terminal-outline"></ion-icon>
+    <span>Quick Jump</span>
+    <kbd>Ctrl+K</kbd>
+  </button>
 
   <script src="./assets/js/script.js"></script>
   <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>

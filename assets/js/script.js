@@ -576,9 +576,9 @@ const PROJECT_DETAILS = {
     tags: ["SKILL.md", "Cursor", "GitHub Copilot", "Static Guardrails"]
   },
   "qa-mcp-server": {
-    summary: "Zero-dependency JSON-RPC 2.0 Model Context Protocol (MCP) server exposing deterministic QA tools to AI coding assistants over stdio.",
-    metrics: ["3 MCP Tools Exposed", "JSON-RPC 2.0 Stdio", "4/4 Unit Tests"],
-    tags: ["MCP", "Python", "Pairwise", "Flakiness Audit"]
+    summary: "Zero-dependency JSON-RPC 2.0 Model Context Protocol (MCP) stdio server exposing deterministic QA tools annotated with MCP behavioral hints (readOnlyHint, destructiveHint, idempotentHint, openWorldHint).",
+    metrics: ["3 MCP Tools + Hints", "JSON-RPC 2.0 Stdio", "4/4 Unit Tests"],
+    tags: ["MCP", "Python", "Tool Annotations", "Pairwise", "Flakiness Audit"]
   },
   "ai-regression-triage-agent": {
     summary: "Automated regression failure triage correlating JUnit XML, Playwright JSON reports, and Kibana JSONL logs into weekly trend digests and Teams Adaptive Cards.",
@@ -743,7 +743,7 @@ const PROJECT_DETAILS = {
     { kind: "Tab", title: "Go to About", sub: "Profile, impact metrics & SDET Lab", run: () => activatePage("about", true) },
     { kind: "Tab", title: "Go to Resume", sub: "Work experience, education & core skills", run: () => activatePage("resume", true) },
     { kind: "Tab", title: "Go to Portfolio", sub: "Browse & search all 18 public repos", run: () => activatePage("portfolio", true) },
-    { kind: "Tab", title: "Go to Certifications", sub: "AWS SAA, AWS Cloud Practitioner, ISTQB, Scrum", run: () => activatePage("certifications", true) },
+    { kind: "Tab", title: "Go to Certifications", sub: "AWS SAA, AWS Cloud Practitioner, Azure, Security, ISTQB CTFL", run: () => activatePage("certifications", true) },
     { kind: "Tab", title: "Go to Contact", sub: "Panvel map, form & instant copy buttons", run: () => activatePage("contact", true) },
     {
       kind: "Lab",

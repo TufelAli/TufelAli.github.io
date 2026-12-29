@@ -590,6 +590,11 @@ const PROJECT_DETAILS = {
     metrics: ["100% RTM Coverage (4/4)", "Deterministic Gherkin", "2/2 Unit Tests"],
     tags: ["BDD", "Gherkin", "Traceability Matrix", "Python"]
   },
+  "gmail-inbox-triage-agent": {
+    summary: "Zero-framework Python ReAct AI Agent built from scratch to triage Gmail messages, extract upcoming deadlines (.ics), save human-approved reply drafts, and defend against prompt-injection & path traversal.",
+    metrics: ["5/5 Adversarial Evals", "Read-Only IMAP + HITL", "Prompt-Injection Defense"],
+    tags: ["Python", "ReAct Agent", "Gmail IMAP", "HITL Guardrails", "Gemini / OpenAI"]
+  },
   "payments-trade-api-perf-suite": {
     summary: "Financial payments and trade lifecycle contract & performance suite combining REST Assured, WireMock fault injection, Gatling SLA load simulations, and Jenkinsfile stages.",
     metrics: ["188/188 Gatling OK (100%)", "p95 Latency 6.0ms < 500ms", "5/5 API Tests"],
@@ -742,7 +747,7 @@ const PROJECT_DETAILS = {
   const commands = [
     { kind: "Tab", title: "Go to About", sub: "Profile, impact metrics & SDET Lab", run: () => activatePage("about", true) },
     { kind: "Tab", title: "Go to Resume", sub: "Work experience, education & core skills", run: () => activatePage("resume", true) },
-    { kind: "Tab", title: "Go to Portfolio", sub: "Browse & search all 18 public repos", run: () => activatePage("portfolio", true) },
+    { kind: "Tab", title: "Go to Portfolio", sub: "Browse & search all 19 public repos", run: () => activatePage("portfolio", true) },
     { kind: "Tab", title: "Go to Certifications", sub: "AWS SAA, AWS Cloud Practitioner, Azure, Security, ISTQB CTFL", run: () => activatePage("certifications", true) },
     { kind: "Tab", title: "Go to Contact", sub: "Panvel map, form & instant copy buttons", run: () => activatePage("contact", true) },
     {

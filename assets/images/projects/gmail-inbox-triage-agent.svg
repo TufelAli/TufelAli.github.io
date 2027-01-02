@@ -11,7 +11,7 @@
   <rect x="44" y="48" width="180" height="32" rx="16" fill="#FFDB70" fill-opacity="0.16" stroke="#FFDB70" stroke-opacity="0.5"/>
   <text x="134" y="69" text-anchor="middle" fill="#FFDB70" font-family="Poppins,Segoe UI,sans-serif" font-size="13" font-weight="600">AI &amp; SKILLS</text>
   <text x="44" y="165" fill="#FAFAFA" font-family="Poppins,Segoe UI,sans-serif" font-size="27" font-weight="600">Gmail Inbox Triage AI Agent</text>
-  <text x="44" y="212" fill="#D6D6D6" font-family="Poppins,Segoe UI,sans-serif" font-size="16">Python · ReAct Loop · Gmail IMAP · HITL Guardrails</text>
+  <text x="44" y="212" fill="#D6D6D6" font-family="Poppins,Segoe UI,sans-serif" font-size="16">Python · ReAct Agent · 5-Layer Eval Pyramid · HITL</text>
   <line x1="44" y1="295" x2="596" y2="295" stroke="#383838" stroke-width="1.5"/>
   <text x="44" y="334" fill="#9E9E9E" font-family="Poppins,Segoe UI,sans-serif" font-size="14">github.com/TufelAli/gmail-inbox-triage-agent</text>
 </svg>

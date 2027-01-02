@@ -591,9 +591,9 @@ const PROJECT_DETAILS = {
     tags: ["BDD", "Gherkin", "Traceability Matrix", "Python"]
   },
   "gmail-inbox-triage-agent": {
-    summary: "Zero-framework Python ReAct AI Agent built from scratch to triage Gmail messages, extract upcoming deadlines (.ics), save human-approved reply drafts, and defend against prompt-injection & path traversal.",
-    metrics: ["5/5 Adversarial Evals", "Read-Only IMAP + HITL", "Prompt-Injection Defense"],
-    tags: ["Python", "ReAct Agent", "Gmail IMAP", "HITL Guardrails", "Gemini / OpenAI"]
+    summary: "Zero-framework Python ReAct AI Agent built from scratch for Gmail triage & deadline extraction (.ics), evaluated with a custom 5-Layer AI Agent Test Pyramid (trajectory order, VCR replay, golden Precision/Recall, Pass@3, and red-team prompt-injection gates).",
+    metrics: ["18/18 Pytest + 5-Layer Evals", "100% Precision/Recall & Red-Team", "VCR Replay + Pass@3 Gate"],
+    tags: ["Python", "ReAct Agent", "5-Layer Eval Pyramid", "Pytest", "HITL Guardrails", "Gemini / OpenAI"]
   },
   "payments-trade-api-perf-suite": {
     summary: "Financial payments and trade lifecycle contract & performance suite combining REST Assured, WireMock fault injection, Gatling SLA load simulations, and Jenkinsfile stages.",
